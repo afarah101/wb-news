@@ -27,6 +27,30 @@
     }
   },
   {
+    "date": "2026-11-19",
+    "type": "Full-time",
+    "title": "White City Lift the Trophy, but One Question Survives the Night: Who Found This Ref?",
+    "displayTitle": "White City lift the trophy, but one question survives the night: who found this ref?",
+    "slug": "2026-11-19",
+    "standfirst": "White City came for the trophy. The referee came for the headlines. Nobody came with an explanation.",
+    "stories": [
+      "White City crowned champions",
+      "Fulham survive Grove on penalties",
+      "White City 2–0 Southall: The Ghost Goal",
+      "The X",
+      "The penalty that left the building",
+      "The dark arts",
+      "Questions remain"
+    ],
+    "cover": {
+      "src": "assets/img/2026-11-19/poster.webp",
+      "focus": [
+        0.5,
+        0.47
+      ]
+    }
+  },
+  {
     "date": "2026-11-12",
     "type": "Pre-match",
     "title": "Luqman v Sudz: bromance or breaking point?",

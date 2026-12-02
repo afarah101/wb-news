@@ -34,10 +34,20 @@
   .play:active{transform:scale(.95)}
   @media (hover:hover){.play:hover{background:var(--wb-text)}}
   @media (min-width:521px){.play{left:var(--s3);bottom:var(--s3);width:80px;height:80px}}
-  /* pop-up player: the box has the video's own shape (464x832), so there are no black bars */
+  /* one pop-up player for every .play button: the box takes the video's own shape, so there are no black bars */
   .vid{margin:auto;padding:0;border:0;background:transparent;overflow:visible;max-width:none;max-height:none}
   .vid::backdrop{background:rgba(0,0,0,.88)}
-  .vid video{display:block;width:min(92vw,48vh);width:min(92vw,48dvh);height:auto;aspect-ratio:464/832;object-fit:cover;background:#000}
+  .vid video{display:block;height:auto;object-fit:cover;background:#000}
+  .vid.portrait video{width:min(92vw,48vh);width:min(92vw,48dvh);aspect-ratio:464/832}
+  .vid.landscape video{width:min(92vw,150vh);width:min(92vw,150dvh);aspect-ratio:16/9}
+  /* before/after pair: stacked on phones, side by side from 600px; labels in the header pill style */
+  .pair-row{display:grid;gap:var(--s1)}
+  @media (min-width:600px){.pair-row{grid-template-columns:1fr 1fr}}
+  .pair-img{position:relative}
+  .art .pair .pair-img img{width:100%;max-height:none;aspect-ratio:16/9;object-fit:cover} /* beats .art figure:not(.hero) img (width:auto) */
+  .pair-tag{position:absolute;top:var(--s1);left:var(--s1);font-size:var(--t-label);font-weight:700}
+  .pair-tag.before{background:var(--ink)}
+  .pair .play{left:var(--s2);bottom:var(--s2);width:56px;height:56px} /* two classes: beats the hero's 80px size from 521px */
   .vid-x{position:absolute;top:var(--s1);right:var(--s1);z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(18,18,18,.7);color:#fff;cursor:pointer}
   .vid-x:focus-visible{outline:3px solid var(--wb);outline-offset:2px}
   .stat b{text-transform:uppercase}
@@ -75,17 +85,17 @@
   <figure class="hero">
     <div class="poster">
       <img src="../../assets/img/2026-11-19/poster.webp" width="1254" height="1254" alt="Tournament poster: 8-a-side football tournament at Phoenix Academy, organised by Western Ballers FC. Draw: White City v Southall, Ladbroke Grove v Fulham. Thursday 19 November 2026, 20:00, Phoenix Academy, Bloemfontein Road, London W12 7DB.">
-      <button class="play" type="button" aria-label="Play the winners video" aria-haspopup="dialog" aria-controls="winners-video">
+      <button class="play" type="button" aria-label="Play the winners video" aria-haspopup="dialog" aria-controls="video-player" data-video="../../assets/img/2026-11-19/winners.mp4" data-poster="../../assets/img/2026-11-19/winners-poster.webp" data-shape="portrait">
         <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0l26 15L0 30z" fill="currentColor"/></svg>
       </button>
     </div>
     <figcaption><b>Full time:</b> White City celebrate. The <span class="n">referee</span> watches from the halfway line, as he did all night.</figcaption>
   </figure>
-  <dialog class="vid" id="winners-video" aria-label="The winners video">
+  <dialog class="vid portrait" id="video-player" aria-label="Video">
     <button class="vid-x" type="button" aria-label="Close the video">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     </button>
-    <video controls playsinline preload="none" width="464" height="832" poster="../../assets/img/2026-11-19/winners-poster.webp" src="../../assets/img/2026-11-19/winners.mp4"></video>
+    <video controls playsinline preload="none"></video>
   </dialog>
 
   <div class="body">
@@ -100,6 +110,22 @@
     <h2>Fulham survive Grove on penalties<span class="sub">SEMI-FINAL 1</span></h2>
     <p><span class="n">Sudz</span> put Grove ahead from the penalty spot. Fulham equalised with a clean finish into the top corner. The game finished 1–1.</p>
     <p>Fulham won the shootout 3–2. The <span class="n">referee</span> got every decision right, and that made this game a collector's item.</p>
+    <figure class="pair">
+      <div class="pair-row">
+        <div class="pair-img">
+          <img src="before.webp" width="1280" height="720" alt="Before: three players laugh and smile at a table in front of a wall of white flowers." loading="lazy" decoding="async">
+          <span class="pill pair-tag before">BEFORE</span>
+          <button class="play" type="button" aria-label="Play The Prophecy video" aria-haspopup="dialog" aria-controls="video-player" data-video="the-prophecy.mp4" data-poster="before.webp" data-shape="landscape">
+            <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0l26 15L0 30z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="pair-img">
+          <img src="after.webp" width="1280" height="720" alt="After: players walk off a floodlit pitch at night." loading="lazy" decoding="async">
+          <span class="pill pair-tag after">AFTER</span>
+        </div>
+      </div>
+      <figcaption><b>The prophecy:</b> "See you in the final." Grove did not see anyone in the final.</figcaption>
+    </figure>
 
     <h2>White City <span style="white-space:nowrap">2–0</span> Southall: The <span class="n">Ghost Goal</span><span class="sub">SEMI-FINAL 2</span></h2>
     <p>White City shot. The ball hit the keeper and rolled toward goal at walking pace. The keeper stopped it well before the line.</p>
@@ -151,14 +177,17 @@
 </footer>
 
 <script>
-  // poster play button: opens the winners video in a pop-up; X, Esc (native) or a tap outside the video closes it
+  // every .play button opens its own video (data-video, data-poster, data-shape) in the one pop-up; X, Esc (native) or a tap outside closes it
   (function () {
-    var d = document.getElementById('winners-video'), v = d.querySelector('video');
-    document.querySelector('.play').addEventListener('click', function () {
-      if (typeof d.showModal !== 'function') { location.href = v.src; return; } // shortcut: very old browsers get the plain file
+    var d = document.getElementById('video-player'), v = d.querySelector('video');
+    document.querySelectorAll('.play').forEach(function (b) { b.addEventListener('click', function () {
+      if (typeof d.showModal !== 'function') { location.href = b.dataset.video; return; } // shortcut: very old browsers get the plain file
+      if (v.getAttribute('src') !== b.dataset.video) { v.poster = b.dataset.poster; v.src = b.dataset.video; }
+      d.className = 'vid ' + b.dataset.shape;
+      d.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^Play /, ''));
       d.showModal();
       v.play().then(function () { if (!d.open) v.pause(); }, function () {}); // started by the tap, not autoplay; closed before it started: stop it
-    });
+    }); });
     d.querySelector('.vid-x').addEventListener('click', function () { d.close(); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); // the backdrop belongs to the dialog itself
     d.addEventListener('close', function () { v.pause(); });
